@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { missing, filledCount, completenessBps } from "./hydrate";
+import { completenessBps, filledCount, isFullyFilled, missing } from "./hydrate";
 
 describe("missing fields", () => {
   it("treats a blank string as missing", () => {
@@ -13,6 +13,11 @@ describe("missing fields", () => {
     });
     const filled = missing(["name"], { name: "Oak" });
     expect(filled.ok && filled.missing).toEqual([]);
+    expect(isFullyFilled(["name"], { name: "Oak" })).toEqual({ ok: true, complete: true });
+    expect(isFullyFilled(["name", "image"], { name: "Oak" })).toEqual({
+      ok: true,
+      complete: false,
+    });
   });
 
   it("refuses empty or overlong required lists", () => {
