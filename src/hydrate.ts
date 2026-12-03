@@ -18,3 +18,25 @@ export function missing(required: readonly string[], have: Readonly<Record<strin
   });
   return { ok: true, missing: absent };
 }
+
+/** How many required keys are present and non-blank. */
+export function filledCount(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; filled: number; total: number; missing: number } {
+  const row = missing(required, have);
+  if (!row.ok) return row;
+  const total = required.length;
+  const miss = row.missing.length;
+  return { ok: true, filled: total - miss, total, missing: miss };
+}
+
+/** Floor basis points of required keys filled (0–10000). */
+export function completenessBps(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; bps: number } {
+  const row = filledCount(required, have);
+  if (!row.ok) return row;
+  return { ok: true, bps: Math.floor((row.filled * 10_000) / row.total) };
+}
