@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { missing } from "./hydrate";
+import { missing, filledCount, completenessBps } from "./hydrate";
 
 describe("missing fields", () => {
   it("treats a blank string as missing", () => {
@@ -43,5 +43,22 @@ describe("missing fields", () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.missing).toEqual(["image", "rarity"]);
+  });
+
+  it("filledCount is 1 of 2 and completeness is 5000 bps", () => {
+    expect(filledCount(["name", "image"], { name: "Oak" })).toEqual({
+      ok: true,
+      filled: 1,
+      total: 2,
+      missing: 1,
+    });
+    expect(completenessBps(["name", "image"], { name: "Oak" })).toEqual({
+      ok: true,
+      bps: 5000,
+    });
+    expect(completenessBps(["name"], { name: "Oak" })).toEqual({
+      ok: true,
+      bps: 10000,
+    });
   });
 });
