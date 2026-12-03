@@ -40,3 +40,13 @@ export function completenessBps(
   if (!row.ok) return row;
   return { ok: true, bps: Math.floor((row.filled * 10_000) / row.total) };
 }
+
+/** True when every required key is present and non-blank. */
+export function isFullyFilled(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; complete: boolean } {
+  const row = missing(required, have);
+  if (!row.ok) return row;
+  return { ok: true, complete: row.missing.length === 0 };
+}
