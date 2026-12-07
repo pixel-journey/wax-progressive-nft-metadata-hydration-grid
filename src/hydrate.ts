@@ -60,3 +60,13 @@ export function isEmptyHydration(
   if (!row.ok) return row;
   return { ok: true, empty: row.filled === 0 };
 }
+
+/** True when some required keys are filled and some are still blank. */
+export function isPartialHydration(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; partial: boolean } {
+  const row = filledCount(required, have);
+  if (!row.ok) return row;
+  return { ok: true, partial: row.filled > 0 && row.missing > 0 };
+}
