@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completenessBps, filledCount, isFullyFilled, missing } from "./hydrate";
+import { completenessBps, filledCount, isEmptyHydration, isFullyFilled, missing } from "./hydrate";
 
 describe("missing fields", () => {
   it("treats a blank string as missing", () => {
@@ -18,6 +18,8 @@ describe("missing fields", () => {
       ok: true,
       complete: false,
     });
+    expect(isEmptyHydration(["name", "image"], {})).toEqual({ ok: true, empty: true });
+    expect(isEmptyHydration(["name", "image"], { name: "Oak" })).toEqual({ ok: true, empty: false });
   });
 
   it("refuses empty or overlong required lists", () => {
