@@ -50,3 +50,13 @@ export function isFullyFilled(
   if (!row.ok) return row;
   return { ok: true, complete: row.missing.length === 0 };
 }
+
+/** True when no required key is filled (all missing or blank). */
+export function isEmptyHydration(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; empty: boolean } {
+  const row = filledCount(required, have);
+  if (!row.ok) return row;
+  return { ok: true, empty: row.filled === 0 };
+}
