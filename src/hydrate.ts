@@ -80,3 +80,13 @@ export function requiredCount(
   if (!row.ok) return row;
   return { ok: true, count: row.total };
 }
+
+/** How many required keys are still missing or blank. */
+export function missingCount(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; count: number } {
+  const row = filledCount(required, have);
+  if (!row.ok) return row;
+  return { ok: true, count: row.missing };
+}
