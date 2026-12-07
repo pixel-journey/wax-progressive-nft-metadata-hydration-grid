@@ -70,3 +70,13 @@ export function isPartialHydration(
   if (!row.ok) return row;
   return { ok: true, partial: row.filled > 0 && row.missing > 0 };
 }
+
+/** How many keys are required (list length after validation). */
+export function requiredCount(
+  required: readonly string[],
+  have: Readonly<Record<string, string>>
+): { ok: false; reason: string } | { ok: true; count: number } {
+  const row = filledCount(required, have);
+  if (!row.ok) return row;
+  return { ok: true, count: row.total };
+}
